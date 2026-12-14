@@ -352,7 +352,7 @@ function frameLoop(now) {
   mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
   const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * 0.28, ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * 0.16;
   const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
-  // R = Rx * Ry  (column-major)
+  // R = Rx * Ry  (column major banane ke liye)
   const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
   const asp = cv.width / cv.height;
   gl.depthMask(true);   // must be on, or the depth buffer is never cleared
@@ -378,7 +378,7 @@ function frameLoop(now) {
 requestAnimationFrame(frameLoop);
 </script>
 <script>
-// Starfield target game: three quick rounds, then the original white lilies bloom.
+// game khel ke iske baad flowers aney chahiye 
 const gameCanvas=document.getElementById('game'),g=gameCanvas.getContext('2d');
 const ui={start:document.getElementById('start'),startBtn:document.getElementById('start-button'),ace:document.getElementById('ace'),hud:document.getElementById('hud'),reticle:document.getElementById('reticle'),score:document.getElementById('score'),sector:document.getElementById('sector-count'),label:document.getElementById('sector-label'),round:document.getElementById('round-card'),note:document.getElementById('flower-note'),restart:document.getElementById('restart')};
 const rounds=[{count:3,color:'#f4f0e5',size:14,note:"lets see what rank u get in this game"},{count:3,color:'#e5d7b0',size:11,note:"hmmm nice gamesense"},{count:4,color:'#bdd1ac',size:8,note:"you're so close to your surprise!! ;0"}];
@@ -401,7 +401,7 @@ function starPath(cx,cy,r,seed){g.beginPath();for(let i=0;i<10;i++){const angle=
 function drawTarget(t,now){const pal=rounds[round],pulse=1+Math.sin(now*.0025+t.phase)*.035,appear=Math.min(1,t.age/.24),ease=1-Math.pow(1-appear,3);g.save();g.translate(t.x,t.y);g.scale(.82+.18*ease,.82+.18*ease);g.globalAlpha=ease;g.rotate(Math.sin(now*.00025+t.phase)*.045);g.shadowColor=pal.color;g.shadowBlur=18;starPath(0,0,t.r*pulse,t.phase);g.fillStyle=pal.color+'38';g.fill();g.lineWidth=1.5;g.strokeStyle='#f6f4ff';g.stroke();g.shadowBlur=0;g.globalAlpha*=.35;g.beginPath();g.ellipse(0,0,t.r*1.42,t.r*.52,-.22,0,Math.PI*2);g.strokeStyle=pal.color;g.lineWidth=1;g.stroke();g.globalAlpha=ease;g.strokeStyle='#fff';g.lineWidth=1;g.beginPath();g.moveTo(-t.r*.28,0);g.lineTo(t.r*.28,0);g.moveTo(0,-t.r*.28);g.lineTo(0,t.r*.28);g.stroke();g.restore();}
 function drawArena(now,dt){const stage=rounds[Math.min(round,rounds.length-1)];g.setTransform(gameD,0,0,gameD,0,0);g.clearRect(0,0,gameW,gameH);
   g.fillStyle='#020204';g.fillRect(0,0,gameW,gameH);
-  // Quiet blue and violet haze, with a faint rose tint near the horizon.
+  // yahan pata nai kiya kia tha bhool gayi 
   for(let i=0;i<stars.length;i++){const s=stars[i],tw=.4+.6*(.5+.5*Math.sin(now*.0018+s.p));g.globalAlpha=tw*s.z;g.fillStyle=i%9===0?'#fffbe9':'#e9eadf';g.beginPath();g.arc(s.x,s.y,s.r,0,Math.PI*2);g.fill();if(i%12===0){g.globalAlpha=tw*.14;g.fillStyle='#d9d0a8';g.beginPath();g.arc(s.x,s.y,s.r*3.2,0,Math.PI*2);g.fill();}}g.globalAlpha=1;
   if(active&&target){target.age+=dt;const ampX=48+round*26,ampY=30+round*18;target.x=Math.max(target.r,Math.min(gameW-target.r,target.baseX+Math.sin(now*(.0019+round*.00115)+target.phase)*ampX));target.y=target.baseY+Math.cos(now*(.0015+round*.0008)+target.phase)*ampY;drawTarget(target,now);}
   for(let i=hitFX.length-1;i>=0;i--){const f=hitFX[i];f.age+=dt;const p=Math.min(1,f.age/.42);g.globalAlpha=1-p;g.strokeStyle=f.color;g.lineWidth=1.5;g.beginPath();g.arc(f.x,f.y,8+p*58,0,Math.PI*2);g.stroke();g.globalAlpha=1-p*.7;for(let n=0;n<8;n++){const a=n*Math.PI/4;g.beginPath();g.moveTo(f.x+Math.cos(a)*(13+p*34),f.y+Math.sin(a)*(13+p*34));g.lineTo(f.x+Math.cos(a)*(18+p*46),f.y+Math.sin(a)*(18+p*46));g.stroke();}g.globalAlpha=1;if(p>=1)hitFX.splice(i,1);}
